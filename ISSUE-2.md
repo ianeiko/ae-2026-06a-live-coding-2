@@ -4,6 +4,13 @@ Prereqs are already done: README §3 left `gcloud` authed with billing + APIs + 
 
 Run these as separate prompts, in order. Each one has a check you can see fail.
 
+**The backend is public.** `--allow-unauthenticated` means anyone with the
+service URL can call `/chat`, and each call spends your OpenRouter credit. Your
+fork is public too, so never write the deployed URLs into the README or any
+other committed file: report them in the chat only. That makes the URL harder to
+find, not secret, because the live web page calls it from the browser. README
+Appendix C shows how to make the service private or delete it afterwards.
+
 ## 1. Deploy the backend
 
 > Deploy `apps/api` to Cloud Run as `langgraph-api` with `gcloud run deploy --source . --allow-unauthenticated`, passing all six vars from `apps/api/.env` via `--set-env-vars`: `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL`, `OPENROUTER_MODEL`, `LANGCHAIN_TRACING_V2`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`. Consult the `cloud-run-basics` skill for Cloud Run practice. Print the service URL when done.
@@ -54,7 +61,7 @@ That last part is the actual test: the request must go to the Cloud Run host. If
 
 ## 6. Report
 
-> Give me a table: service, URL, deploy command, verified how. Then `/vercel:status` and `gcloud run services list`. Confirm the run appeared in LangSmith.
+> Give me a table in the chat (don't write it to any file): service, URL, deploy command, verified how. Then `/vercel:status` and `gcloud run services list`. Confirm the run appeared in LangSmith.
 
 ## Acceptance
 
@@ -63,7 +70,7 @@ That last part is the actual test: the request must go to the Cloud Run host. If
 - The production Vercel URL holds a working conversation, verified in a browser.
 - A push to `main` produces a green Vercel deployment.
 - The request lands as a `Chat Graph` run in the LangSmith project.
-- Both URLs are recorded in the README §4 table.
+- Both URLs are reported in the chat, and neither appears in a committed file.
 
 ## Failure modes
 

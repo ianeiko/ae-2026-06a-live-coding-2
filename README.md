@@ -85,14 +85,11 @@ Prompt one — local:
 Open http://localhost:3000 and send a message (Appendix B if it doesn't work).
 Then prompt two — live:
 
-> Read ISSUE-2.md and implement it. Work through its six steps in order, using the gcloud and vercel CLIs and the installed skills. Stop and tell me if a check fails.
+> Read ISSUE-2.md and implement it. Work through its six steps in order, using the gcloud and vercel CLIs and the installed skills. Stop and tell me if a check fails. Don't write the deployed URLs into the README or any committed file; tell me them in the chat.
 
-Claude records your URLs here when ISSUE-2 is done:
-
-| Service | URL | Deployed with |
-| --- | --- | --- |
-| backend (`apps/api`) | _(filled in by ISSUE-2)_ | `gcloud run deploy` |
-| frontend (`apps/web`) | _(filled in by ISSUE-2)_ | `vercel --prod` |
+Claude reports both URLs in the chat when ISSUE-2 is done. Keep them out of the
+repo: your fork is public, and the backend answers anyone who has its URL
+(Appendix C shows how to close it).
 
 ## Appendix A — what else should be on your machine
 
@@ -139,6 +136,21 @@ git pull upstream main
 
 Once ISSUE-2 has linked Vercel to your fork, every push to `main` redeploys the
 frontend. The backend redeploys with `gcloud run deploy` (see ISSUE-2.md).
+
+### When you're done
+
+The backend has no authentication, so every `/chat` call from anyone spends your
+OpenRouter credit. When you no longer need the live app, close it. To keep the
+service but stop outside access (the live web page stops working; local
+development is unaffected):
+
+> Make my Cloud Run service `langgraph-api` (region europe-west1) private: run `gcloud run services remove-iam-policy-binding langgraph-api --region europe-west1 --member=allUsers --role=roles/run.invoker`. IAM can take a minute or two to apply, so retry until an anonymous `curl <SERVICE_URL>/health` returns 403. Don't commit or push anything.
+
+Or delete it:
+
+```bash
+gcloud run services delete langgraph-api --region europe-west1
+```
 
 ## Appendix D — Windows
 
